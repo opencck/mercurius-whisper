@@ -4,7 +4,7 @@
 
 Небольшой HTTP-сервис, который распознаёт речь в текст с помощью
 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) на самой машине, не отправляя звук наружу. Это
-необязательный модуль [Меркурия](https://github.com/opencck/mercurius), но работает и сам по себе: он отвечает тем
+необязательный сервис [Меркурия](https://github.com/opencck/mercurius), но работает и сам по себе: он отвечает тем
 же маршрутом распознавания речи, что и OpenAI API, поэтому его может вызывать любой клиент этого API.
 
 ## API
@@ -56,7 +56,7 @@ curl -H "Authorization: Bearer $WHISPER_TOKEN" -F file=@voice.oga http://127.0.0
 
 ## С Меркурием
 
-Модуль работает в профиле compose `whisper`. Агент вызывает его как свою модель речи:
+Сервис работает в профиле compose `whisper`. Агент вызывает его как свою модель речи:
 `MEDIA_ENDPOINTS=whisper=http://whisper:8000/v1`, `MEDIA_SPEECH_MODELS=custom:whisper/small`, токен — секрет
 хранилища `media-endpoint-whisper`.
 

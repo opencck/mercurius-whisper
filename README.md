@@ -3,7 +3,7 @@
 # mercurius-whisper
 
 A small HTTP service that turns speech into text with [faster-whisper](https://github.com/SYSTRAN/faster-whisper),
-on the machine itself, without sending the audio anywhere. It is an optional module of
+on the machine itself, without sending the audio anywhere. It is an optional service of
 [Mercurius](https://github.com/opencck/mercurius) and can be used on its own: it answers the speech-to-text route of
 the OpenAI API, so any client of that API can call it.
 
@@ -57,7 +57,7 @@ Checks: `ruff check .`, `mypy`, `python -m pytest -q`.
 
 ## Use with Mercurius
 
-The module runs in the compose profile `whisper`. The agent calls it as a model of its own for speech:
+The service runs in the compose profile `whisper`. The agent calls it as a model of its own for speech:
 `MEDIA_ENDPOINTS=whisper=http://whisper:8000/v1`, `MEDIA_SPEECH_MODELS=custom:whisper/small`, the token — the vault
 secret `media-endpoint-whisper`.
 

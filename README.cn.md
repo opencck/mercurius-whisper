@@ -3,7 +3,7 @@
 # mercurius-whisper
 
 一个小型 HTTP 服务，使用 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) 在本机把语音转成文字，音频不会发往任何地方。它是
-[Mercurius](https://github.com/opencck/mercurius) 的可选模块，也可以单独使用：它提供与 OpenAI API 相同的语音转文字路由，因此该 API 的任何客户端都能调用它。
+[Mercurius](https://github.com/opencck/mercurius) 的可选服务，也可以单独使用：它提供与 OpenAI API 相同的语音转文字路由，因此该 API 的任何客户端都能调用它。
 
 ## API
 
@@ -50,7 +50,7 @@ curl -H "Authorization: Bearer $WHISPER_TOKEN" -F file=@voice.oga http://127.0.0
 
 ## 与 Mercurius 一起使用
 
-模块运行在 compose 配置 `whisper` 中。代理把它当作自己的语音模型调用：
+服务运行在 compose 配置 `whisper` 中。代理把它当作自己的语音模型调用：
 `MEDIA_ENDPOINTS=whisper=http://whisper:8000/v1`，`MEDIA_SPEECH_MODELS=custom:whisper/small`，令牌是保管库中的密钥
 `media-endpoint-whisper`。
 
