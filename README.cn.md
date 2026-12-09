@@ -50,8 +50,8 @@ curl -H "Authorization: Bearer $WHISPER_TOKEN" -F file=@voice.oga http://127.0.0
 
 ## 与 Mercurius 一起使用
 
-服务运行在 compose 配置 `whisper` 中。代理把它当作自己的语音模型调用：
-`MEDIA_ENDPOINTS=whisper=http://whisper:8000/v1`，`MEDIA_SPEECH_MODELS=custom:whisper/small`，令牌是保管库中的密钥
+服务运行在 compose 配置 `whisper` 中。智能体把它当作自己的语音模型调用：
+`MEDIA_ENDPOINTS=whisper=http://whisper:8000/v1`，`MEDIA_SPEECH_MODELS=custom:whisper/small`，令牌是保险库中的机密
 `media-endpoint-whisper`。
 
 ## 许可证
